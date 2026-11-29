@@ -51,9 +51,7 @@ class Vardump
 
     public static function inst()
     {
-        if (null === self::$singleton) {
-            self::$singleton = new self();
-        }
+        self::$singleton ??= new self();
 
         return self::$singleton;
     }
