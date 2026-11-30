@@ -179,7 +179,7 @@ class Vardump
 
                     ++$count;
                     if ($isAssoc) {
-                        $keyString = '<strong>' . $key . '</strong>: ';
+                        $keyString = '<strong>' . htmlspecialchars((string) $key) . '</strong>: ';
                     }
 
                     if ($count > 20) {
@@ -205,6 +205,7 @@ class Vardump
 
             if (is_string($mixed)) {
                 $isSql = '';
+                $mixed = htmlspecialchars($mixed);
                 if ($this->isSql($mixed)) {
                     $mixed = $this->stringToSqlExplainer($isSql . $mixed);
                 }
@@ -251,7 +252,7 @@ class Vardump
 
         return '
             <div style="color: blue; font-size: 12px; margin-top: 0.7rem;">
-                ⇒' . $className . '::<strong>' . $method . '(' . print_r($args, 1) . ')</strong>
+                ⇒' . $className . '::<strong>' . $method . '(' . htmlspecialchars(print_r($args, true)) . ')</strong>
             </div>
             <hr style="margin-bottom: 2rem;"/>
         ';
