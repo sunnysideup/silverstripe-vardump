@@ -76,10 +76,8 @@ class Vardump
         $obj = null;
         if (Vardump::inst()->isSafe()) {
             $html = Vardump::inst()->mixedToUl($data) . $this->addMethodInformation($method, $className);
-            /** @var DBHTMLText $obj */
             $obj = DBHTMLText::create_field('HTMLText', $html);
         } elseif (Director::isDev()) {
-            /** @var DBHTMLText $obj */
             $obj = DBHTMLText::create_field('HTMLText', 'Error: please login');
         }
 
