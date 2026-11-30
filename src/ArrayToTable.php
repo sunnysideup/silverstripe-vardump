@@ -65,7 +65,7 @@ class ArrayToTable
                         ++$rowCount;
                         $html .= '
                             <tr>
-                                <th>' . $key . '</th>
+                                <th>' . htmlspecialchars((string) $key) . '</th>
                                 <td>' . strip_tags((string) $value) . '</td>
                             </tr>';
                     }
