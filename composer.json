@@ -21,6 +21,7 @@
     }
   ],
   "require": {
+    "php": "^8.4",
     "silverstripe/recipe-core": "^6.0",
     "silverstripe/framework": "^6.3.10"
   },
